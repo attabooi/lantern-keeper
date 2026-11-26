@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>등불지기 · Lantern Keeper</title>
+<meta name="description" content="어둠 속 꺼져 가는 등불이 되어 5분 뒤 새벽까지 버티는 한 손가락 서바이벌. 빛의 반경이 곧 체력이자 무기.">
+<meta property="og:title" content="등불지기 · Lantern Keeper">
+<meta property="og:description" content="빛이 곧 체력이자 무기. 5분 뒤 새벽까지 버텨라.">
+<meta property="og:image" content="promo/screenshot-1.png">
+<meta name="theme-color" content="#0b0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0812'/%3E%3Crect x='5' y='4' width='6' height='9' fill='%23ffcf6b'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%235a4026'/%3E%3Crect x='4' y='12' width='8' height='2' fill='%235a4026'/%3E%3Crect x='7' y='7' width='2' height='3' fill='%23fff6d8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" aria-label="게임 화면"></canvas>
+
+  <div id="hud" class="hidden">
+    <button id="pauseBtn" class="icon" aria-label="일시정지">⏸</button>
+    <button id="mute" class="icon" aria-label="소리 켜기/끄기">🔊</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="panel">
+      <h1>등불지기</h1>
+      <p class="sub">LANTERN KEEPER</p>
+      <p>빛이 곧 <b>체력</b>이자 <b>무기</b>.<br>그림자를 태우고 불씨를 모아<br><b>5분 뒤 새벽</b>까지 버텨라.</p>
+      <button id="start" class="big">시작하기</button>
+      <p class="hint"><span class="pc">이동: WASD / 방향키 · 일시정지: P · 소리: M</span><span class="touch">화면 아무 곳이나 누른 채 끌어서 이동</span></p>
+      <p id="best" class="hint"></p>
+      <p class="tag">빛이 꺼지기 전에, 새벽까지.</p>
+    </div>
+  </div>
+
+  <div id="levelup" class="overlay hidden">
+    <div class="panel wide">
+      <h2>레벨 업! 하나를 고르세요</h2>
+      <div id="cards"></div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>일시정지</h2>
+      <button id="resume" class="big">계속하기</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <h2 id="endTitle">등불이 꺼졌다</h2>
+      <p id="endStats"></p>
+      <button id="again" class="big">한 판 더</button>
+      <p id="endTip" class="hint"></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
