@@ -6,7 +6,16 @@ import { Platform } from './platform.js';
 
 const params = new URLSearchParams(location.search);
 const AUTOPLAY = params.has('autoplay');
-if (params.has('cover')) document.body.classList.add('cover'); // 홍보 커버 캡처용
+if (params.has('cover')) {
+  // 홍보 커버 캡처용 (?cover=1 한국어, ?cover=en 영어)
+  document.body.classList.add('cover');
+  if (params.get('cover') === 'en') {
+    document.body.classList.add('en');
+    document.querySelector('#title h1').textContent = 'Lantern Keeper';
+    document.querySelector('#title .sub').textContent = '등불지기';
+    document.querySelector('#title .tag').textContent = 'Your light is your life. Survive until dawn.';
+  }
+}
 const $ = (id) => document.getElementById(id);
 const canvas = $('game');
 const R = createRenderer(canvas);

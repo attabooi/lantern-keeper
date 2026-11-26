@@ -46,6 +46,11 @@ await shot('cover-1920x1080.png', { width: 1920, height: 1080, query: '?cover=1'
 await shot('cover-800x1200.png', { width: 800, height: 1200, query: '?cover=1', wait: 2500 });
 await shot('cover-800x800.png', { width: 800, height: 800, query: '?cover=1', wait: 2500 });
 await shot('cover-630x500.png', { width: 630, height: 500, query: '?cover=1', wait: 2500 });
+// 영어 커버 (해외 포털 CTR 용)
+await shot('cover-en-1920x1080.png', { width: 1920, height: 1080, query: '?cover=en', wait: 2500 });
+await shot('cover-en-800x1200.png', { width: 800, height: 1200, query: '?cover=en', wait: 2500 });
+await shot('cover-en-800x800.png', { width: 800, height: 800, query: '?cover=en', wait: 2500 });
+await shot('cover-en-630x500.png', { width: 630, height: 500, query: '?cover=en', wait: 2500 });
 
 // GIF 프레임: 640x360, 가능한 빨리 연속 캡처하고 실제 시각 기록
 {

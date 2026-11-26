@@ -66,9 +66,11 @@ button.big:active { transform: translateY(2px); box-shadow: 0 2px 0 #a85a1a; }
 
 /* 홍보 커버 캡처 모드 (?cover=1) */
 body.cover #title { align-items: flex-start; padding-top: 9vh; background: none; }
-body.cover #title .panel { background: none; border: 0; box-shadow: none; }
+body.cover #title .panel { background: none; border: 0; box-shadow: none; max-width: none; }
 body.cover #title .panel > :not(h1):not(.sub):not(.tag) { display: none; }
 body.cover h1 { font-size: min(13vw, 13vh); white-space: nowrap; }
 body.cover .sub { font-size: min(3.4vw, 3vh); }
 .tag { display: none; }
 body.cover .tag { display: block; position: fixed; left: 0; right: 0; bottom: 9vh; font-size: min(5vw, 4.4vh); font-weight: bold; color: #f5ead6; text-shadow: 0 2px 12px #000; }
+body.cover.en h1 { font-size: min(10vw, 12vh); }
+body.cover.en .tag { font-size: min(4.2vw, 4vh); }
