@@ -1,3 +1,6 @@
 node_modules/
 promo/frames/
 *.tmp.mjs
+.audit/
+games/
+.v2/
