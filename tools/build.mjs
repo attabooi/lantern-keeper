@@ -22,9 +22,8 @@ const ALLOWED_URLS = [
 
 function runtimeFiles() {
   const src = fs.readdirSync(path.join(ROOT, 'src')).filter((f) => f.endsWith('.js')).map((f) => `src/${f}`);
-  const icons = fs.existsSync(path.join(ROOT, 'icons'))
-    ? fs.readdirSync(path.join(ROOT, 'icons')).map((f) => `icons/${f}`)
-    : [];
+  // 포털 빌드에는 파비콘만 (큰 PWA 아이콘은 웹 버전 전용)
+  const icons = fs.existsSync(path.join(ROOT, 'icons/favicon-32.png')) ? ['icons/favicon-32.png'] : [];
   return ['index.html', 'style.css', ...src, ...icons];
 }
 
@@ -47,7 +46,7 @@ function checkUrls(file, text) {
 }
 
 const TARGETS = {
-  itch: 'web',
+  itch: 'itch',
   crazygames: 'crazygames',
   poki: 'poki',
 };

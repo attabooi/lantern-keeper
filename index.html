@@ -1,59 +1,106 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>등불지기 · Lantern Keeper</title>
-<meta name="description" content="어둠 속 꺼져 가는 등불이 되어 5분 뒤 새벽까지 버티는 한 손가락 서바이벌. 빛의 반경이 곧 체력이자 무기.">
-<meta property="og:title" content="등불지기 · Lantern Keeper">
-<meta property="og:description" content="빛이 곧 체력이자 무기. 5분 뒤 새벽까지 버텨라.">
-<meta property="og:image" content="https://attabooi.github.io/lantern-keeper/promo/cover-1920x1080.png">
+<title>Lantern Keeper</title>
+<meta name="description" content="Your light is your health and your weapon. Burn the shadows, gather embers and survive 5 minutes until dawn. Free browser game for phone and PC. / 빛이 곧 체력이자 무기인 5분 서바이벌.">
 <meta name="theme-color" content="#0b0812">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0812'/%3E%3Crect x='5' y='4' width='6' height='9' fill='%23ffcf6b'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%235a4026'/%3E%3Crect x='4' y='12' width='8' height='2' fill='%235a4026'/%3E%3Crect x='7' y='7' width='2' height='3' fill='%23fff6d8'/%3E%3C/svg%3E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<!-- web-only -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lantern Keeper · 등불지기">
+<meta property="og:description" content="Your light is your health and your weapon. Survive until dawn.">
+<meta property="og:image" content="https://attabooi.github.io/lantern-keeper/promo/cover-en-1920x1080.png">
+<meta property="og:url" content="https://attabooi.github.io/lantern-keeper/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Lantern Keeper","alternateName":"등불지기","url":"https://attabooi.github.io/lantern-keeper/","description":"Your light is your health and your weapon. Survive 5 minutes until dawn.","genre":["Action","Roguelite","Survival"],"gamePlatform":["Web browser","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!-- /web-only -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="wrap">
-  <canvas id="game" aria-label="게임 화면"></canvas>
+  <canvas id="game" aria-label="Lantern Keeper"></canvas>
 
-  <div id="hud" class="hidden">
-    <button id="pauseBtn" class="icon" aria-label="일시정지">⏸</button>
-    <button id="mute" class="icon" aria-label="소리 켜기/끄기">🔊</button>
+  <!-- 첫 방문: 타이틀 없이 게임 화면, 첫 입력 = 시작 -->
+  <div id="ready" class="hidden" aria-live="polite">
+    <div class="readyName" data-i18n="title.name">Lantern Keeper</div>
+    <div class="readyHook" data-i18n="ready.hook"></div>
+    <div class="readyHint"><span class="pc" data-i18n="ready.hintPc"></span><span class="touch" data-i18n="ready.hintTouch"></span></div>
   </div>
 
-  <div id="title" class="overlay">
+  <div id="title" class="overlay hidden">
     <div class="panel">
-      <h1>등불지기</h1>
-      <p class="sub">LANTERN KEEPER</p>
-      <p>빛이 곧 <b>체력</b>이자 <b>무기</b>.<br>그림자를 태우고 불씨를 모아<br><b>5분 뒤 새벽</b>까지 버텨라.</p>
-      <button id="start" class="big">시작하기</button>
-      <p class="hint"><span class="pc">이동: WASD / 방향키 · 일시정지: P · 소리: M</span><span class="touch">화면 아무 곳이나 누른 채 끌어서 이동</span></p>
+      <h1 data-i18n="title.name">Lantern Keeper</h1>
+      <p class="sub" data-i18n="title.sub">등불지기</p>
+      <p class="pitch" data-i18n-html="title.pitch"></p>
+      <div id="tierRow" class="row tiers hidden"><div id="tiers"></div></div>
+      <button id="start" class="big" data-i18n="title.start">Play</button>
+      <div class="row">
+        <button id="shopBtn" class="secondary"><span data-i18n="shop.btn">Workshop</span><span class="dot hidden" id="shopDot"></span></button>
+        <button id="langBtn" class="secondary" data-i18n="title.lang">한국어</button>
+      </div>
+      <p class="hint"><span class="pc" data-i18n="title.hintPc"></span><span class="touch" data-i18n="title.hintTouch"></span></p>
       <p id="best" class="hint"></p>
-      <p class="tag">빛이 꺼지기 전에, 새벽까지.</p>
+    </div>
+  </div>
+
+  <div id="shop" class="overlay hidden">
+    <div class="panel wide">
+      <h2 data-i18n="shop.title">Lantern Workshop</h2>
+      <p class="hint" data-i18n="shop.desc"></p>
+      <p class="shards"><b id="shards"></b></p>
+      <div id="shopItems"></div>
+      <button id="shopClose" class="big" data-i18n="shop.close">Close</button>
     </div>
   </div>
 
   <div id="levelup" class="overlay hidden">
     <div class="panel wide">
-      <h2>레벨 업! 하나를 고르세요</h2>
+      <h2 data-i18n="lv.header">Level up! Choose one</h2>
       <div id="cards"></div>
+      <button id="rerollBtn" class="secondary hidden"></button>
     </div>
   </div>
 
   <div id="pause" class="overlay hidden">
     <div class="panel">
-      <h2>일시정지</h2>
-      <button id="resume" class="big">계속하기</button>
+      <h2 data-i18n="pause.title">Paused</h2>
+      <button id="resume" class="big" data-i18n="pause.resume">Resume</button>
+      <div class="row"><button id="giveUp" class="secondary" data-i18n="pause.home">Give up</button></div>
     </div>
   </div>
 
   <div id="end" class="overlay hidden">
     <div class="panel">
-      <h2 id="endTitle">등불이 꺼졌다</h2>
+      <h2 id="endTitle"></h2>
       <p id="endStats"></p>
-      <button id="again" class="big">한 판 더</button>
+      <p id="endReward" class="reward"></p>
+      <p id="endWhy" class="why"></p>
+      <p id="endGoal" class="goal"></p>
+      <button id="again" class="big" data-i18n="end.again">Play again</button>
+      <!-- 보상형 버튼: 일반 버튼과 같은 크기·글꼴·색(CrazyGames), 일반 버튼 아래(Poki), 초록색 금지 -->
+      <button id="reviveBtn" class="big hidden"><span class="vid" aria-hidden="true">🎬</span> <span id="reviveLabel"></span> <small id="reviveT"></small></button>
+      <p id="reviveNote" class="hint hidden"></p>
+      <button id="endlessBtn" class="big hidden" data-i18n="end.endless"></button>
+      <button id="doubleBtn" class="secondary hidden"><span aria-hidden="true">🎬</span> <span data-i18n="end.doubleAd"></span></button>
+      <div class="row">
+        <button id="shopBtn2" class="secondary"><span data-i18n="shop.btn">Workshop</span><span class="dot hidden" id="shopDot2"></span></button>
+        <button id="homeBtn" class="secondary" data-i18n="end.home">Title</button>
+      </div>
       <p id="endTip" class="hint"></p>
     </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <button id="langBtnHud" class="icon wide hidden" aria-label="Language">EN</button>
+    <button id="pauseBtn" class="icon" data-i18n-aria="hud.pause" aria-label="Pause">⏸</button>
+    <button id="mute" class="icon" data-i18n-aria="hud.mute" aria-label="Sound">🔊</button>
   </div>
 </div>
 <script type="module" src="src/main.js"></script>
