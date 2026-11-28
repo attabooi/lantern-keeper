@@ -54,8 +54,8 @@
 | 게임 | 장르 | 상태 |
 |---|---|---|
 | **등불지기** (이 저장소) | 서바이벌 (뱀서라이크) | v0.2, 포털 제출 준비 완료 |
-| **꿀꿀 첨벙** (Piggy Splash) | 간접 조종 퍼즐 (생성기+풀이기로 검증된 120판) | 제작·다듬기 완료 → 별도 저장소 (README 아래 링크 참고) |
-| **달까지 도미노** (Domino to the Moon) | 방치형 + 리듬 탭 | 핵심 제작 완료, 다듬기 전 |
+| **꿀꿀 첨벙** (Piggy Splash) | 간접 조종 퍼즐 (생성기+풀이기로 검증된 120판, 오늘의 퍼즐, 마라톤) | ▶ https://attabooi.github.io/piggy-splash/ · 테스트 51개 통과 · 저장소 [attabooi/piggy-splash](https://github.com/attabooi/piggy-splash) |
+| **달까지 도미노** (Domino to the Moon) | 방치형 + 리듬 탭 (1.5배씩 커지는 도미노로 달까지) | ▶ https://attabooi.github.io/domino-to-the-moon/ · 초기 버전(테스트 51개 중 3개 실패, 다듬기 남음) · 저장소 [attabooi/domino-to-the-moon](https://github.com/attabooi/domino-to-the-moon) |
 
 두 신규 게임은 콘셉트 5안 → 심사 3인(시장·재미·실현성)으로 골랐습니다. 특정 기존 게임을 베끼지 않도록 콘셉트·심사 단계에서 확인했습니다.
 
