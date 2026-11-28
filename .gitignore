@@ -5,3 +5,4 @@ promo/frames/
 games/
 .v2/
 dist/*/
+*.stackdump
